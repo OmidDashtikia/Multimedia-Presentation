@@ -18,9 +18,11 @@ Features
 
 Project Structure
 
-- "index.html" – Main HTML file
-- "style.css" – CSS styles
-- "script.js" – JavaScript functionality
+- "index.html" – Main HTML file containing the HTML, CSS, and JavaScript code.
+- "images/" – Contains project images.
+- "audio/" – Contains audio files.
+- "videos/" – Contains video files.
+- "README.md" – Project documentation.
 
 Live Demo
 
