@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WONDER WORLD | Explore Space</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #030712;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #53cfff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #50cfff;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 10% 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    width: 55%;
+    z-index: 2;
+}
+
+.tag {
+    color: #4bcfff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #48cfff;
+    text-shadow: 0 0 35px #168bff;
+}
+
+.hero p {
+    color: #aab8ca;
+    line-height: 2;
+    max-width: 470px;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 35px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#087aff,#38d7ff);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.earth-container {
+    position: absolute;
+    right: 3%;
+    bottom: -180px;
+    width: 650px;
+    height: 650px;
+}
+
+.earth {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 80px #168bff;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #50cfff;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: #91a1b5;
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #101b2c;
+    border: 1px solid #263d5a;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #42caff;
+    box-shadow: 0 10px 40px #168bff33;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #50cfff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #aab8ca;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.video-box {
+    max-width: 850px;
+    margin: auto;
+    border: 1px solid #244e78;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px #087aff22;
+}
+
+video {
+    width: 100%;
+    display: block;
+}
+
+.music-box {
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding: 25px;
+    text-align: center;
+    background: #101b2c;
+    border: 1px solid #244e78;
+    border-radius: 20px;
+}
+
+.music-box h3 {
+    color: #50cfff;
+    margin-bottom: 15px;
+}
+
+audio {
+    width: 100%;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px #168bff88;
+}
+
+.fact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    background: #101b2c;
+    border: 1px solid #244e78;
+    border-radius: 20px;
+}
+
+.fact-box p {
+    color: #d3e6f9;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 13px 25px;
+    margin: 5px;
+    color: white;
+    background: linear-gradient(90deg,#087aff,#38d7ff);
+    border-radius: 25px;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #71849e;
+    border-top: 1px solid #17283e;
+    font-size: 12px;
+}
+
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#lightbox img {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 15px;
+}
+
+#lightbox span {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+@media(max-width:850px) {
+    header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .earth-container {
+        opacity: .35;
+        right: -200px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+}
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    padding: 13px 18px;
+    border: 1px solid #50cfff;
+    border-radius: 30px;
+    background: #07182b;
+    color: #50cfff;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #168bff;
+}
+
+.music-button:hover {
+    background: #087aff;
+    color: white;
+}
+
+.facts-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 35px auto;
+}
+
+.fact-card, .quiz-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    padding: 30px;
+    text-align: center;
+    background: rgba(10, 25, 60, 0.85);
+    border: 1px solid #168cff;
+    border-radius: 18px;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 150, 255, 0.2);
+}
+
+.fact-card h3, .quiz-card h3 {
+    color: #00d9ff;
+}
+
+.fact-card button, .quiz-card button {
+    background: #00bfff;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 7px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+    <div class="logo">WONDER WORLD</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#discover">DISCOVER</a>
+        <a href="#video">VIDEO</a>
+        <a href="#gallery">GALLERY</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tag">THE UNIVERSE IS WAITING</div>
+
+        <h1>
+            EXPLORE<br>
+            <span>SPACE</span>
+        </h1>
+
+        <p>
+            Discover the beauty of our universe.
+            Explore mysterious planets, distant galaxies,
+            amazing stars and the endless wonders of space.
+        </p>
+
+        <a href="#discover" class="btn">START EXPLORING ↗</a>
+    </div>
+
+    <div class="earth-container">
+        <img class="earth"
+        src="images/earth.jpg"
+        alt="Planet Earth">
+    </div>
+
+</section>
+
+<section id="discover">
+
+    <div class="section-title">
+        <h2>DISCOVER THE UNIVERSE</h2>
+        <p>Explore the wonders beyond our imagination</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="images/galaxy.png" alt="Galaxy">
+            <div class="card-content">
+                <h3>GALAXIES</h3>
+                <p>Explore beautiful galaxies filled with billions of stars and mysterious cosmic objects.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/pillars.png" alt="Space">
+            <div class="card-content">
+                <h3>PLANETS</h3>
+                <p>Discover fascinating planets and learn about their unique environments.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/earth.jpg" alt="Earth">
+            <div class="card-content">
+                <h3>OUR EARTH</h3>
+                <p>Our home is a beautiful blue planet full of life and natural wonders.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="video">
+
+    <div class="section-title">
+        <h2>SPACE EXPERIENCE</h2>
+        <p>Enjoy a multimedia experience</p>
+    </div>
+
+    <div class="video-box">
+        <video controls preload="metadata" poster="images/galaxy.png">
+            <source src="videos/space-video.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+    </div>
+
+    <div class="music-box">
+        <h3>SPACE MUSIC</h3>
+        <p>Enjoy the atmosphere of the universe.</p>
+        <br>
+        <audio controls preload="metadata">
+            <source src="audio/hans_zimmer_interstellar_day one.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    </div>
+
+</section>
+
+<section id="gallery">
+
+    <div class="section-title">
+        <h2>SPACE GALLERY</h2>
+        <p>A collection of amazing universe images</p>
+    </div>
+
+    <div class="gallery">
+
+        <img onclick="showImage(this.src)" src="images/galaxy.png" alt="Galaxy">
+
+        <img onclick="showImage(this.src)" src="images/nebula.jpg" alt="Nebula">
+
+        <img onclick="showImage(this.src)" src="images/pillars.png" alt="Pillars of Creation">
+
+        <img onclick="showImage(this.src)" src="images/earth.jpg" alt="Earth">
+
+        <img onclick="showImage(this.src)" src="images/carina.jpg" alt="Carina Nebula">
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="section-title">
+        <h2>SPACE FACTS</h2>
+        <p>Learn something amazing about the universe</p>
+    </div>
+
+    <div class="facts-container">
+
+    <div class="fact-card">
+        <h3>💡 DID YOU KNOW?</h3>
+        <p id="fact">The Sun is so large that about one million Earths could fit inside it.</p>
+        <button onclick="newFact()">ANOTHER FACT</button>
+    </div>
+
+    <div class="quiz-card">
+        <h3>🚀 QUICK QUIZ</h3>
+        <p>Which planet is known as the Red Planet?</p>
+
+        <button onclick="quiz('Mars')">Mars</button>
+        <button onclick="quiz('Venus')">Venus</button>
+        <button onclick="quiz('Jupiter')">Jupiter</button>
+
+        <p id="answer"></p>
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>WONDER WORLD © 2026 | EXPLORE THE INFINITE UNIVERSE</p>
+    <p style="margin-top:10px">A Multimedia Project</p>
+</footer>
+
+<button id="musicButton" class="music-button">
+    🎵 CLICK TO PLAY MUSIC
+</button>
+
+<audio id="spaceMusic" loop preload="auto"><source src="audio/space-music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="lightbox" onclick="this.style.display='none'">
+    <span>×</span>
+    <img id="largeImage" alt="Enlarged space image">
+</div>
+
+<script>
+
+// Animated star background
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    for(let i=0; i<160; i++) {
+        stars.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            size: Math.random()*1.8,
+            speed: Math.random()*.5+.1
+        });
+    }
+}
+
+function animateStars() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(star => {
+        ctx.fillStyle = "white";
+        ctx.globalAlpha = Math.random()*.7+.3;
+
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
+        ctx.fill();
+
+        star.y += star.speed;
+
+        if(star.y > canvas.height) {
+            star.y = 0;
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateStars);
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+animateStars();
+
+// Image gallery
+function showImage(src) {
+    document.getElementById("largeImage").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+// Random space facts
+const facts = [
+    "The Sun is so large that about one million Earths could fit inside it.",
+    "Jupiter is the largest planet in our solar system.",
+    "A day on Venus is longer than its year.",
+    "Saturn is famous for its beautiful rings.",
+    "The universe contains billions of galaxies."
+];
+
+function newFact() {
+    const random = Math.floor(Math.random()*facts.length);
+    document.getElementById("fact").textContent = facts[random];
+}
+
+// Quiz
+function quiz(answer) {
+    const result = document.getElementById("answer");
+
+    if(answer === "Mars") {
+        result.textContent = "Correct! Mars is the Red Planet.";
+        result.style.color = "#50ffad";
+    } else {
+        result.textContent = "Not quite! Try again.";
+        result.style.color = "#ff7979";
+    }
+}
+
+const music = 
+document.getElementById("spaceMusic");
+const musicButton = 
+document.getElementById("musicButton");
+
+window.addEventListener("load", function() {
+music.play().then(function(){
+   musicButton.textContent = "MUSIC ON";
+    });
+});
+
+musicButton.addEventListener("click", function(){
+    if (music.paused) {
+        music.play().then(function(){
+            musicButton.textContent = "MUSIC ON";
+        })
+    } else {
+        music.pause();
+        musicButton.textContent = "MUSIC OFF";
+    }
+});
+
+
+</script>
+
+</body>
+</html>
